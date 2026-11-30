@@ -1,0 +1,28 @@
+schema_version: "1.0"
+
+hosts:
+  - id: vm-a
+    name: VM A
+    ip: 192.0.2.10
+
+  - id: vm-b
+    name: VM B
+    ip: 192.0.2.11
+
+services:
+  - id: vm-a.web-check
+    name: Проверка HTTP
+    host_id: vm-a
+    criticality: medium
+
+  - id: vm-b.echo
+    name: Учебный HTTP
+    host_id: vm-b
+    criticality: high
+
+links:
+  - from_service_id: vm-a.web-check
+    to_service_id: vm-b.echo
+    protocol: tcp
+    port: 8082
+  

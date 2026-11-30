@@ -1,0 +1,9 @@
+@startuml
+node "VM A" {
+component "Проверка HTTP" as vm_a_web_check
+}
+node "VM B" {
+component "Учебный HTTP" as vm_b_echo
+}
+vm_a_web_check --> vm_b_echo : tcp:8082
+@enduml
