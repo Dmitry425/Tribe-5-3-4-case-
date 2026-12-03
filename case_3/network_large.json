@@ -1,0 +1,41 @@
+
+{
+  "schema_version": "1.0",
+  "hosts": [
+    {"id": "web-01", "name": "Web Server 01", "ip": "192.168.1.10"},
+    {"id": "web-02", "name": "Web Server 02", "ip": "192.168.1.11"},
+    {"id": "app-01", "name": "Application Server", "ip": "192.168.1.20"},
+    {"id": "db-01", "name": "Database Server", "ip": "192.168.1.30"},
+    {"id": "cache-01", "name": "Cache Server", "ip": "192.168.1.40"},
+    {"id": "proxy-01", "name": "Proxy Server", "ip": "192.168.1.50"}
+  ],
+  "services": [
+    {"id": "web-01.frontend", "name": "Frontend", "host_id": "web-01", "criticality": "high"},
+    {"id": "web-01.nginx", "name": "Nginx", "host_id": "web-01", "criticality": "high"},
+    {"id": "web-02.frontend", "name": "Frontend", "host_id": "web-02", "criticality": "high"},
+    {"id": "web-02.nginx", "name": "Nginx", "host_id": "web-02", "criticality": "high"},
+    {"id": "app-01.api", "name": "REST API", "host_id": "app-01", "criticality": "critical"},
+    {"id": "app-01.auth", "name": "Auth Service", "host_id": "app-01", "criticality": "critical"},
+    {"id": "app-01.worker", "name": "Background Worker", "host_id": "app-01", "criticality": "medium"},
+    {"id": "db-01.postgres", "name": "PostgreSQL", "host_id": "db-01", "criticality": "critical"},
+    {"id": "db-01.backup", "name": "Backup Service", "host_id": "db-01", "criticality": "high"},
+    {"id": "cache-01.redis", "name": "Redis", "host_id": "cache-01", "criticality": "high"},
+    {"id": "proxy-01.gateway", "name": "API Gateway", "host_id": "proxy-01", "criticality": "critical"},
+    {"id": "proxy-01.monitor", "name": "Monitoring Agent", "host_id": "proxy-01", "criticality": "low"}
+  ],
+  "links": [
+    {"from_service_id": "proxy-01.gateway", "to_service_id": "web-01.nginx", "protocol": "https", "port": 443},
+    {"from_service_id": "proxy-01.gateway", "to_service_id": "web-02.nginx", "protocol": "https", "port": 443},
+    {"from_service_id": "web-01.nginx", "to_service_id": "web-01.frontend", "protocol": "http", "port": 8080},
+    {"from_service_id": "web-02.nginx", "to_service_id": "web-02.frontend", "protocol": "http", "port": 8080},
+    {"from_service_id": "web-01.frontend", "to_service_id": "app-01.api", "protocol": "http", "port": 8000},
+    {"from_service_id": "web-02.frontend", "to_service_id": "app-01.api", "protocol": "http", "port": 8000},
+    {"from_service_id": "app-01.api", "to_service_id": "app-01.auth", "protocol": "http", "port": 8001},
+    {"from_service_id": "app-01.api", "to_service_id": "db-01.postgres", "protocol": "tcp", "port": 5432},
+    {"from_service_id": "app-01.api", "to_service_id": "cache-01.redis", "protocol": "tcp", "port": 6379},
+    {"from_service_id": "app-01.worker", "to_service_id": "db-01.postgres", "protocol": "tcp", "port": 5432},
+    {"from_service_id": "app-01.worker", "to_service_id": "cache-01.redis", "protocol": "tcp", "port": 6379},
+    {"from_service_id": "db-01.backup", "to_service_id": "db-01.postgres", "protocol": "tcp", "port": 5432},
+    {"from_service_id": "proxy-01.monitor", "to_service_id": "app-01.api", "protocol": "http", "port": 8000}
+  ]
+}
