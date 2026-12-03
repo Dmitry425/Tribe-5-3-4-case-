@@ -1,13 +1,14 @@
 from pathlib import Path
 from netdoc.exporter import save_puml
 from netdoc.loader import load_json
+from netdoc.generators import network_to_puml
 
 
 def test_save_puml():
     network = load_json("network.json")
     file_path = Path("test_network.puml")
 
-    save_puml(network, file_path)
+    save_puml(network, file_path, network_to_puml)
 
     assert file_path.exists()
 
