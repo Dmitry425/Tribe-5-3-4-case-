@@ -1,0 +1,28 @@
+.tree,
+.tree ul {
+    list-style: none;
+    margin: 0;
+    padding-left: 20px;
+
+}
+
+
+.tree {
+    padding-left: 0;
+    padding: 8px;
+
+}
+
+.tree-line {
+    padding: 4px 8px;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.tree-line:hover {
+    background: #c1d1bd;
+}
+
+.tree-line.selected {
+    background: #cce5ff;
+}

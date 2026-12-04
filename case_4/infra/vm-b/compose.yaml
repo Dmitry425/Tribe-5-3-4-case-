@@ -1,0 +1,10 @@
+name: zunami-b
+services:
+  echo:
+    image: busybox:1.36
+    labels:
+      io.zunami.object-id: vm-b.echo
+    ports:
+      - "${BIND_IP:-127.0.0.1}:8082:8082"
+    command: ["sh", "-c", "mkdir -p /tmp/www && echo vm-b-ok > /tmp/www/index.html && exec httpd -f -p 8082 -h /tmp/www"]
+    restart: unless-stopped
