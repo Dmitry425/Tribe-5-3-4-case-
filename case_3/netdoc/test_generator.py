@@ -1,9 +1,11 @@
 from netdoc.generators import network_to_puml, services_to_puml,criticality_to_puml
 from netdoc.loader import load_json
+from pathlib import Path
 
+project_root = Path(__file__).parent.parent
 
 def test_gen():
-    data = network_to_puml(load_json(r"C:\Users\SENOM-VEX\Desktop\netdoc\network.json"))
+    data = network_to_puml(load_json(project_root / "network.json"))
     
     assert isinstance(data, str)
     assert '@startuml' in data and '@enduml' in data
@@ -13,7 +15,7 @@ def test_gen():
     print(data)
 
 def test_services_gen():
-    data = services_to_puml(load_json(r"C:\Users\SENOM-VEX\Desktop\netdoc\network.json"))
+    data = services_to_puml(load_json(project_root / "network.json"))
     
     assert isinstance(data, str)
     assert '@startuml' in data and '@enduml' in data
@@ -24,7 +26,7 @@ def test_services_gen():
     print(data)
 
 def test_criticality_gen():
-    data = criticality_to_puml(load_json(r"C:\Users\SENOM-VEX\Desktop\netdoc\network.json"))
+    data = criticality_to_puml(load_json(project_root / "network.json"))
 
     assert isinstance(data, str)
     assert '@startuml' in data and '@enduml' in data

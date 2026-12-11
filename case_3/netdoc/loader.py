@@ -19,6 +19,14 @@ def load_json(file_path):
 def load_csv(directory):
     directory = Path(directory)
     
+    required_files = ["hosts.csv", "services.csv", "links.csv"]
+
+    missing_files = [file_name for file_name in required_files 
+                    if not (directory / file_name).exists()]
+
+    if missing_files:
+        raise ValueError(f"Отсутствуют обязательные CSV-файлы: {', '.join(missing_files)}")
+    
     with open(directory / "hosts.csv",encoding = "utf-8") as f:
         hosts = list(csv.DictReader(f))
     
