@@ -1,5 +1,6 @@
 
 import pytest
+from pydantic import ValidationError
 
 from netdoc.models import Host, Service, Link, Network
 
@@ -91,4 +92,95 @@ def test_invalid_connection_to():
             hosts=[host_1],
             services=[service_1],
             links=[invalid_link]
+        )
+
+
+def test_invalid_schema_version():
+    with pytest.raises(ValidationError):
+        Network(
+            schema_version="2.0",
+            hosts=[host_1],
+            services=[],
+            links=[]
+        )
+
+
+def test_duplicate_host_id():
+    duplicate_host = Host(
+        id="vm-a",
+        name="VM B",
+        ip="192.0.2.11"
+    )
+
+    with pytest.raises(ValueError, match="ID хостов должны быть уникальными"):
+        Network(
+            schema_version="1.0",
+            hosts=[host_1, duplicate_host],
+            services=[],
+            links=[]
+        )
+
+
+def test_duplicate_service_id():
+    duplicate_service = Service(
+        id="vm-a.web-check",
+        name="Другой сервис",
+        host_id="vm-a",
+        criticality="low"
+    )
+
+    with pytest.raises(ValueError, match="ID сервисов должны быть уникальными"):
+        Network(
+            schema_version="1.0",
+            hosts=[host_1],
+            services=[service_1, duplicate_service],
+            links=[]
+        )
+
+
+def test_empty_host_name():
+    with pytest.raises(ValidationError):
+        Host(
+            id="vm-a",
+            name="   ",
+            ip="192.0.2.10"
+        )
+
+
+def test_empty_service_name():
+    with pytest.raises(ValidationError):
+        Service(
+            id="service-1",
+            name="",
+            host_id="vm-a",
+            criticality="low"
+        )
+
+
+def test_empty_host_id():
+    with pytest.raises(ValidationError):
+        Host(
+            id="",
+            name="VM A",
+            ip="192.0.2.10"
+        )
+
+
+def test_empty_service_id():
+    with pytest.raises(ValidationError):
+        Service(
+            id="   ",
+            name="Service",
+            host_id="vm-a",
+            criticality="low"
+        )
+
+
+def test_empty_protocol():
+    with pytest.raises(ValidationError):
+        Link(
+            from_service_id="service-1",
+            to_service_id="service-2",
+            protocol="   ",
+            port=8082
         )

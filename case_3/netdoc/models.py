@@ -1,48 +1,85 @@
-from pydantic import BaseModel, IPvAnyAddress, Field, model_validator
-from typing import Literal
+
+from pydantic import (
+    BaseModel,
+    IPvAnyAddress,
+    Field,
+    model_validator,
+    StringConstraints
+)
+from typing import Literal, Annotated
+
+
+NonEmptyString = Annotated[
+    str,
+    StringConstraints(strip_whitespace=True, min_length=1)
+]
+
 
 class Host(BaseModel):
-    id : str
-    name : str
-    ip : IPvAnyAddress
+    id: NonEmptyString
+    name: NonEmptyString
+    ip: IPvAnyAddress
+
 
 class Service(BaseModel):
-    id : str
-    name : str
-    host_id : str
-    criticality : Literal["low","medium","high","critical"]
-    
+    id: NonEmptyString
+    name: NonEmptyString
+    host_id: NonEmptyString
+    criticality: Literal["low", "medium", "high", "critical"]
+
+
 class Link(BaseModel):
-    from_service_id : str
-    to_service_id : str
-    protocol : str
-    port : int = Field(ge = 1,le = 65535)
+    from_service_id: NonEmptyString
+    to_service_id: NonEmptyString
+    protocol: NonEmptyString
+    port: int = Field(ge=1, le=65535)
+
 
 class Network(BaseModel):
-    schema_version : str
-    hosts : list[Host]
-    services : list[Service]
-    links : list[Link]
-    
+    schema_version: Literal["1.0"]
+    hosts: list[Host]
+    services: list[Service]
+    links: list[Link]
+
     @model_validator(mode="after")
     def validate_network(self):
-        host_ids = []
-        for host in self.hosts:
-            host_ids.append(host.id)
-            
+        if not self.hosts:
+            raise ValueError(
+                "Сеть должна содержать хотя бы один хост"
+            )
+
+        host_ids = [host.id for host in self.hosts]
+
+        if len(host_ids) != len(set(host_ids)):
+            raise ValueError(
+                "ID хостов должны быть уникальными"
+            )
+
+        service_ids = [service.id for service in self.services]
+
+        if len(service_ids) != len(set(service_ids)):
+            raise ValueError(
+                "ID сервисов должны быть уникальными"
+            )
+
         for service in self.services:
             if service.host_id not in host_ids:
-                raise ValueError(f"Сервис '{service.id}' ссылается на несуществующий хост '{service.host_id}'")
-        
-        
-        service_ids = []
-        for service in self.services:
-            service_ids.append(service.id)
+                raise ValueError(
+                    f"Сервис '{service.id}' ссылается "
+                    f"на несуществующий хост '{service.host_id}'"
+                )
 
         for link in self.links:
             if link.from_service_id not in service_ids:
-                raise ValueError(f"Начальный сервис '{link.from_service_id}' в соединении не существует")
+                raise ValueError(
+                    f"Начальный сервис '{link.from_service_id}' "
+                    "в соединении не существует"
+                )
 
             if link.to_service_id not in service_ids:
-                raise ValueError(f"Конечный сервис '{link.to_service_id}' в соединении не существует")
+                raise ValueError(
+                    f"Конечный сервис '{link.to_service_id}' "
+                    "в соединении не существует"
+                )
+
         return self

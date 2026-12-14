@@ -1,4 +1,4 @@
-schema_version: "1.0"
+﻿schema_version: "1.0"
 
 hosts:
   - id: vm-a
@@ -11,12 +11,12 @@ hosts:
 
 services:
   - id: vm-a.web-check
-    name: Проверка HTTP
+    name: РџСЂРѕРІРµСЂРєР° HTTP
     host_id: vm-a
     criticality: medium
 
   - id: vm-b.echo
-    name: Учебный HTTP
+    name: РЈС‡РµР±РЅС‹Р№ HTTP
     host_id: vm-b
     criticality: high
 
@@ -25,4 +25,3 @@ links:
     to_service_id: vm-b.echo
     protocol: tcp
     port: 8082
-  
