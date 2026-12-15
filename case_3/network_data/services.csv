@@ -1,0 +1,3 @@
+id,name,host_id,criticality
+vm-a.web-check,Проверка HTTP,vm-a,medium
+vm-b.echo,Учебный HTTP,vm-b,high

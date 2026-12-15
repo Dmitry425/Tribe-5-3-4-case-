@@ -1,0 +1,3 @@
+id,name,ip
+vm-a,VM A,192.0.2.10
+vm-b,VM B,192.0.2.11

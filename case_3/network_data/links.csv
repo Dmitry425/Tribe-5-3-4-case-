@@ -1,0 +1,2 @@
+from_service_id,to_service_id,protocol,port
+vm-a.web-check,vm-b.echo,tcp,8082
