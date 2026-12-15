@@ -1,0 +1,232 @@
+{
+  "objects": {
+    "items": [
+      {
+        "id": "dc-a",
+        "parent_id": null,
+        "kind": "datacenter",
+        "name": "ЦОД A",
+        "source_id": null
+      },
+      {
+        "id": "dc-b",
+        "parent_id": null,
+        "kind": "datacenter",
+        "name": "ЦОД B",
+        "source_id": null
+      },
+      {
+        "id": "host-a",
+        "parent_id": "rack-a",
+        "kind": "server",
+        "name": "Сервер A",
+        "source_id": null
+      },
+      {
+        "id": "host-b",
+        "parent_id": "rack-b",
+        "kind": "server",
+        "name": "Сервер B",
+        "source_id": null
+      },
+      {
+        "id": "rack-a",
+        "parent_id": "dc-a",
+        "kind": "rack",
+        "name": "Стойка A",
+        "source_id": null
+      },
+      {
+        "id": "rack-b",
+        "parent_id": "dc-b",
+        "kind": "rack",
+        "name": "Стойка B",
+        "source_id": null
+      },
+      {
+        "id": "vm-a",
+        "parent_id": "host-a",
+        "kind": "vm",
+        "name": "VM A",
+        "source_id": "agent-a"
+      },
+      {
+        "id": "vm-a.web-check",
+        "parent_id": "vm-a",
+        "kind": "container",
+        "name": "Проверка HTTP",
+        "source_id": "agent-a"
+      },
+      {
+        "id": "vm-b",
+        "parent_id": "host-b",
+        "kind": "vm",
+        "name": "VM B",
+        "source_id": "agent-b"
+      },
+      {
+        "id": "vm-b.echo",
+        "parent_id": "vm-b",
+        "kind": "container",
+        "name": "Учебный HTTP",
+        "source_id": "agent-b"
+      },
+      {
+        "id": "vm-sim",
+        "parent_id": "host-a",
+        "kind": "vm",
+        "name": "VM SIM",
+        "source_id": "sim"
+      },
+      {
+        "id": "vm-sim.api",
+        "parent_id": "vm-sim",
+        "kind": "container",
+        "name": "Сценарий CPU",
+        "source_id": "sim"
+      },
+      {
+        "id": "vm-sim.empty",
+        "parent_id": "vm-sim",
+        "kind": "container",
+        "name": "Без замеров",
+        "source_id": "sim"
+      },
+      {
+        "id": "vm-sim.stale",
+        "parent_id": "vm-sim",
+        "kind": "container",
+        "name": "Источник молчит",
+        "source_id": "sim"
+      },
+      {
+        "id": "vm-sim.stopped",
+        "parent_id": "vm-sim",
+        "kind": "container",
+        "name": "Остановлен",
+        "source_id": "sim"
+      }
+    ]
+  },
+  "ok": {
+    "object_id": "vm-a.web-check",
+    "interval_seconds": 10,
+    "status": "ok",
+    "sample": {
+      "object_id": "vm-a.web-check",
+      "observed_at": "2025-01-01T04:01:00Z",
+      "runtime_state": "running",
+      "cpu_pct": 22.0,
+      "memory_used_bytes": 2097152
+    }
+  },
+  "high_cpu": {
+    "object_id": "vm-b.echo",
+    "interval_seconds": 10,
+    "status": "high_cpu",
+    "sample": {
+      "object_id": "vm-b.echo",
+      "observed_at": "2025-01-01T04:01:00Z",
+      "runtime_state": "running",
+      "cpu_pct": 91.0,
+      "memory_used_bytes": 4194304
+    }
+  },
+  "stopped": {
+    "object_id": "vm-sim.stopped",
+    "interval_seconds": 10,
+    "status": "stopped",
+    "sample": {
+      "object_id": "vm-sim.stopped",
+      "observed_at": "2025-01-01T04:01:00Z",
+      "runtime_state": "stopped",
+      "cpu_pct": null,
+      "memory_used_bytes": null
+    }
+  },
+  "stale": {
+    "object_id": "vm-sim.stale",
+    "interval_seconds": 10,
+    "status": "no_data",
+    "sample": {
+      "object_id": "vm-sim.stale",
+      "observed_at": "2025-01-01T04:00:00Z",
+      "runtime_state": "running",
+      "cpu_pct": 13.0,
+      "memory_used_bytes": 1048576
+    }
+  },
+  "empty": {
+    "object_id": "vm-sim.empty",
+    "interval_seconds": 10,
+    "status": "no_data",
+    "sample": null
+  },
+  "history": {
+    "items": [
+      {
+        "object_id": "vm-a.web-check",
+        "observed_at": "2025-01-01T04:00:40Z",
+        "runtime_state": "running",
+        "cpu_pct": 0.0,
+        "memory_used_bytes": 1048576
+      },
+      {
+        "object_id": "vm-a.web-check",
+        "observed_at": "2025-01-01T04:00:50Z",
+        "runtime_state": "running",
+        "cpu_pct": null,
+        "memory_used_bytes": 1048576
+      },
+      {
+        "object_id": "vm-a.web-check",
+        "observed_at": "2025-01-01T04:01:00Z",
+        "runtime_state": "running",
+        "cpu_pct": 22.0,
+        "memory_used_bytes": 2097152
+      }
+    ],
+    "next_after": null
+  },
+  "events": {
+    "items": [
+      {
+        "sequence": 4,
+        "source_id": "agent-b",
+        "sample": {
+          "object_id": "vm-b.echo",
+          "observed_at": "2025-01-01T04:01:00Z",
+          "runtime_state": "running",
+          "cpu_pct": 91.0,
+          "memory_used_bytes": 4194304
+        }
+      },
+      {
+        "sequence": 5,
+        "source_id": "sim",
+        "sample": {
+          "object_id": "vm-sim.stopped",
+          "observed_at": "2025-01-01T04:01:00Z",
+          "runtime_state": "stopped",
+          "cpu_pct": null,
+          "memory_used_bytes": null
+        }
+      }
+    ],
+    "next_cursor": 5
+  },
+  "settings": {
+    "interval_seconds": 10,
+    "source_id": "agent-a"
+  },
+  "accepted": {
+    "batch_id": "4cd8857e-8e7e-4ebf-b088-f13dd0ed69e6",
+    "result": "accepted",
+    "inserted_samples": 2
+  },
+  "duplicate": {
+    "batch_id": "4cd8857e-8e7e-4ebf-b088-f13dd0ed69e6",
+    "result": "duplicate",
+    "inserted_samples": 0
+  }
+}
