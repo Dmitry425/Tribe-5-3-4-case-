@@ -1,0 +1,23 @@
+services:
+  worker:
+    build:
+      context: ../..
+      dockerfile: alerting/Dockerfile
+    environment:
+      ZUNAMI_API_URL: http://api:8000
+      ZUNAMI_WORKER_TOKEN: "${WORKER_TOKEN:?Required}"
+      TELEGRAM_BOT_TOKEN: "${TELEGRAM_BOT_TOKEN:?Required}"
+      TELEGRAM_CHAT_ID: "${TELEGRAM_CHAT_ID:?Required}"
+      TELEGRAM_DEVOPS_CHAT_ID: "${TELEGRAM_DEVOPS_CHAT_ID:-}"
+      ZUNAMI_ALERTING_DB: /data/telegram/alerts.sqlite3
+    volumes:
+      - worker-data:/data
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  worker-data:
+    external: true
+    name: zunami-worker-data

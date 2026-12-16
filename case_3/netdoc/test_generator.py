@@ -10,8 +10,8 @@ def test_gen():
 
     assert isinstance(data, str)
     assert '@startuml' in data and '@enduml' in data
-    assert "РџСЂРѕРІРµСЂРєР° HTTP" in data
-    assert "РЈС‡РµР±РЅС‹Р№ HTTP" in data
+    assert "Проверка HTTP" in data
+    assert "Учебный HTTP" in data
     assert "vm_a_web_check --> vm_b_echo" in data
     print(data)
 
@@ -20,8 +20,8 @@ def test_services_gen():
 
     assert isinstance(data, str)
     assert '@startuml' in data and '@enduml' in data
-    assert "РџСЂРѕРІРµСЂРєР° HTTP" in data
-    assert "РЈС‡РµР±РЅС‹Р№ HTTP" in data
+    assert "Проверка HTTP" in data
+    assert "Учебный HTTP" in data
     assert "vm_a_web_check --> vm_b_echo" in data
     assert "node" not in data
     print(data)
@@ -37,8 +37,8 @@ def test_criticality_gen():
     assert 'high' in data
     assert 'critical' in data
 
-    assert "РџСЂРѕРІРµСЂРєР° HTTP" in data
-    assert "РЈС‡РµР±РЅС‹Р№ HTTP" in data
+    assert "Проверка HTTP" in data
+    assert "Учебный HTTP" in data
 
     assert "vm_a_web_check --> vm_b_echo" in data
     print(data)
@@ -118,7 +118,7 @@ def test_services_profile_without_services():
     network.services = []
     network.links = []
 
-    with pytest.raises(ValueError, match="СЃРµС‚СЊ РЅРµ СЃРѕРґРµСЂР¶РёС‚ СЃРµСЂРІРёСЃРѕРІ"):
+    with pytest.raises(ValueError, match="сеть не содержит сервисов"):
         services_to_puml(network)
 
 
@@ -127,5 +127,5 @@ def test_criticality_profile_without_services():
     network.services = []
     network.links = []
 
-    with pytest.raises(ValueError, match="СЃРµС‚СЊ РЅРµ СЃРѕРґРµСЂР¶РёС‚ СЃРµСЂРІРёСЃРѕРІ"):
+    with pytest.raises(ValueError, match="сеть не содержит сервисов"):
         criticality_to_puml(network)

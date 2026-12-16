@@ -1,5 +1,19 @@
-﻿
-# ZUNAMI Backend
+# Кейс 3 · сайт и FastAPI
+
+Из корня репозитория в ветке `feat/case-3-integration` выполните команды для Linux или macOS.
+
+```sh
+cd case_3
+python3.13 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m uvicorn server:app --port 8000
+```
+
+Откройте [сайт](http://127.0.0.1:8000/), загрузите `network.json`, `network.yaml` или три CSV из `network_data`. Выберите профиль и нажмите «Сгенерировать». Экспорт PlantUML использует `POST /api/generate`. Предпросмотр и PNG формируются в браузере. [Документация API](http://127.0.0.1:8000/api/docs) доступна на том же порту.
+
+Для проверки из папки `case_3` выполните `.venv/bin/python -m pytest -q`. Ниже описан отдельный запуск бэкенда и CLI.
+
+## ZUNAMI Backend
 
 Backend-сервис для загрузки описания компьютерной сети, проверки входных данных и автоматической генерации UML-диаграмм с использованием PlantUML.
 

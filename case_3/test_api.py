@@ -246,7 +246,7 @@ def test_successful_csv_generation():
     assert result["profile"] == "hosts"
     assert "@startuml" in result["puml"]
     assert "@enduml" in result["puml"]
-    
+
 
 def test_missing_file():
     response = client.post("/generate")

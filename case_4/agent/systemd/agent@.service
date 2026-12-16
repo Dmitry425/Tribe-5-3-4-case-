@@ -1,0 +1,18 @@
+[Unit]
+Description=ZUNAMI Monitoring Agent %i
+Wants=network-online.target docker.service
+After=network-online.target docker.service
+
+[Service]
+Type=simple
+User=devops
+WorkingDirectory=/home/devops/zunami-agent
+EnvironmentFile=/home/devops/.config/zunami/agent-%i-service.env
+ExecStart=/home/devops/zunami-agent/.venv/bin/python -m agent.main
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=90
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

@@ -6,7 +6,7 @@ def save_puml(network, file_path, generator):
     puml_text = generator(network)
     with open(file_path, "w", encoding="utf-8") as f:
         f.write(puml_text)
-        
+
 def save_png(file_path):
     file_path = Path(file_path).resolve()
     if not file_path.exists():

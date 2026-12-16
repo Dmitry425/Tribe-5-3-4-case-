@@ -1,0 +1,117 @@
+name: API contract
+on: [push, pull_request]
+jobs:
+  contract:
+    defaults:
+      run:
+        working-directory: case_4
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: zunami_ci
+          POSTGRES_PASSWORD: ci-only-password
+          POSTGRES_DB: zunami_read_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U zunami_ci -d zunami_read_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DB_HOST: 127.0.0.1
+      DB_PORT: '5432'
+      DB_USER: zunami_ci
+      DB_PASSWORD: ci-only-password
+      DB_NAME: zunami_read_test
+      ZUNAMI_READ_TEST_DATABASE_URL: postgresql+psycopg://zunami_ci:ci-only-password@127.0.0.1:5432/zunami_read_test
+      ZUNAMI_WRITE_TEST_DATABASE_URL: postgresql+psycopg://zunami_ci:ci-only-password@127.0.0.1:5432/zunami_write_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install -r requirements-test.txt
+      - name: Prepare PostgreSQL test databases
+        run: |
+          python - <<'PY'
+          import os
+
+          import psycopg
+
+          with psycopg.connect(
+              host=os.environ["DB_HOST"],
+              port=os.environ["DB_PORT"],
+              user=os.environ["DB_USER"],
+              password=os.environ["DB_PASSWORD"],
+              dbname=os.environ["DB_NAME"],
+              autocommit=True,
+          ) as connection:
+              connection.execute("CREATE DATABASE zunami_write_test")
+          PY
+          python -m alembic upgrade head
+          python -m alembic check
+      - run: python -m tools.export_contract --check
+      - name: Run full test suite with PostgreSQL
+        run: |
+          : "${ZUNAMI_READ_TEST_DATABASE_URL:?Required for PostgreSQL read tests}"
+          : "${ZUNAMI_WRITE_TEST_DATABASE_URL:?Required for PostgreSQL write tests}"
+
+          python - <<'PY'
+          import unittest
+
+          suite = unittest.defaultTestLoader.discover("tests")
+          result = unittest.TextTestRunner(verbosity=2).run(suite)
+          if result.skipped:
+              raise SystemExit(f"CI requires all tests to run. Skipped: {len(result.skipped)}")
+          raise SystemExit(0 if result.wasSuccessful() else 1)
+          PY
+      - run: docker compose -f infra/vm-b/compose.yaml config --quiet
+      - run: VM_B_IP=192.0.2.11 docker compose -f infra/vm-a/compose.yaml config --quiet
+      - name: Check backend image and HTTP delivery on the disposable CI database
+        shell: bash
+        run: |
+          docker build -f backend/Dockerfile -t zunami-backend:ci .
+          export WORKER_TOKEN=$(openssl rand -hex 32)
+          export OPERATOR_TOKEN=$(openssl rand -hex 32)
+          export AGENT_A_TOKEN=$(openssl rand -hex 32)
+          export AGENT_B_TOKEN=$(openssl rand -hex 32)
+          export AGENT_SIM_TOKEN=$(openssl rand -hex 32)
+          settings=(--network host -e DB_HOST -e DB_PORT -e DB_USER -e DB_PASSWORD -e DB_NAME
+                    -e WORKER_TOKEN -e OPERATOR_TOKEN)
+          docker run --rm "${settings[@]}" zunami-backend:ci python -m alembic upgrade head
+          docker run --rm "${settings[@]}" -e AGENT_A_TOKEN -e AGENT_B_TOKEN -e AGENT_SIM_TOKEN \
+            zunami-backend:ci python -m backend.seed
+          docker run -d --name backend-ci "${settings[@]}" zunami-backend:ci
+          trap 'docker logs backend-ci; docker stop backend-ci' EXIT
+          curl -fsS --retry 10 --retry-connrefused --retry-delay 1 http://127.0.0.1:8000/readyz
+          ZUNAMI_SIM_TOKEN="$AGENT_SIM_TOKEN" ZUNAMI_WORKER_TOKEN="$WORKER_TOKEN" python -m tools.acceptance
+
+  website:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m pip install -r case_3/requirements.txt
+      - run: python -m pytest -q
+        working-directory: case_3
+      - run: node --test case_4/frontend/charts.test.mjs
+      - name: Check shared site and topology generation
+        run: |
+          python run.py &
+          site=$!
+          trap 'kill "$site"' EXIT
+          url=http://127.0.0.1:5500
+          curl -fsS --retry 8 --retry-connrefused --retry-delay 1 "$url/" | grep -q 'Мониторинг инфраструктуры'
+          curl -fsS "$url/topology/" | grep -q 'topology-link.mjs'
+          curl -fsS "$url/topology-link.mjs" -o /dev/null
+          for profile in hosts services criticality; do
+            curl -fsS -F 'file=@case_4/contracts/v1/examples/topology.json' -F "profile=$profile" "$url/api/generate" | grep -q '@startuml'
+          done

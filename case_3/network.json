@@ -11,4 +11,4 @@
   "links": [
     {"from_service_id": "vm-a.web-check", "to_service_id": "vm-b.echo", "protocol": "tcp", "port": 8082}
   ]
-} 
+}

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Мониторинг инфраструктуры · ZUNAMI</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script src="vendor/chart.umd.js" defer></script>
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+  <header class="panel">
+    <a class="brand" href="./" aria-label="ZUNAMI">ZUNAMI</a>
+    <nav>
+      <a href="./" aria-current="page">Мониторинг</a>
+      <a id="topology" target="_blank" rel="noopener" aria-label="Перейти к сетевой топологии" title="Перейти к сетевой топологии">Сетевая топология <i data-icon="external"></i></a>
+    </nav>
+    <div class="connection">
+      <div>
+        <strong id="server" role="status">Подключение…</strong>
+        <div id="updated">Ожидание данных</div>
+      </div>
+      <button id="refresh" class="square" title="Обновить" aria-label="Обновить"><i data-icon="refresh"></i></button>
+    </div>
+    <div class="theme" role="group" aria-label="Тема оформления">
+      <button data-theme="dark" title="Тёмная тема" aria-label="Тёмная тема"><i data-icon="moon"></i></button>
+      <button data-theme="light" title="Светлая тема" aria-label="Светлая тема"><i data-icon="sun"></i></button>
+    </div>
+  </header>
+  <main>
+    <div class="heading">
+      <h1>Мониторинг инфраструктуры</h1>
+      <div class="actions">
+        <button id="alerts" class="btn" popovertarget="issues"><i data-icon="bell"></i>Оповещения <span class="count" id="total">—</span></button>
+        <button id="export" class="btn"><i data-icon="download"></i>Экспорт топологии</button>
+      </div>
+    </div>
+    <section id="issues" popover aria-label="Оповещения">
+      <div class="line"><h2>Оповещения</h2><button class="square" aria-label="Закрыть" popovertarget="issues" popovertargetaction="hide"><i data-icon="close"></i></button></div>
+      <p class="muted" id="issue-note"></p>
+      <div id="issue-list"></div>
+    </section>
+    <div id="error" role="alert" hidden></div>
+    <div class="layout">
+      <aside class="panel">
+        <div class="line">
+          <h2><span class="number">01</span>Инфраструктура</h2>
+          <button class="square" id="fold" aria-label="Свернуть всё" title="Свернуть всё"><i data-icon="fold"></i></button>
+        </div>
+        <label class="search">
+          <i data-icon="search"></i>
+          <input type="search" aria-label="Поиск по названию или ID" placeholder="Поиск по названию или ID" id="search">
+        </label>
+        <div id="trees">Загрузка объектов…</div>
+      </aside>
+      <div class="details">
+        <div id="intro" class="panel">Загрузка данных…</div>
+        <section class="panel" id="object" hidden>
+          <div class="line">
+            <h2><span class="number">02</span><span id="kind"></span></h2>
+            <span id="status"></span>
+          </div>
+          <div class="identity"><span class="tile" id="symbol"></span><h3 id="name"></h3></div>
+          <dl>
+            <div><dt>Идентификатор</dt><dd id="id"></dd></div>
+            <div><dt>Родитель</dt><dd id="parent"></dd></div>
+            <div id="time-field"><dt>Последний замер</dt><dd id="time"></dd></div>
+            <div id="interval-field"><dt>Интервал сбора</dt><dd id="interval"></dd></div>
+          </dl>
+          <p id="notice" hidden></p>
+        </section>
+        <section class="panel" id="children" hidden>
+          <h2><span class="number">03</span>Дочерние объекты <span id="child-count" class="count"></span></h2>
+          <div id="child-list"></div>
+        </section>
+        <section class="panel" id="metrics" hidden>
+          <div class="line">
+            <h2><span class="number">03</span>Показатели ресурсов</h2>
+            <div id="periods" role="group" aria-label="Период графиков">
+              <button data-min="5">5 мин</button>
+              <button data-min="15" aria-pressed="true">15 мин</button>
+              <button data-min="60">1 час</button>
+              <button data-min="360">6 часов</button>
+              <button data-min="1440">24 часа</button>
+            </div>
+          </div>
+          <div class="charts">
+            <article>
+              <h3><span class="tile"><i data-icon="cpu"></i></span>Загрузка CPU</h3>
+              <strong id="cpu"></strong>
+              <div class="plot">
+                <canvas id="cpu-chart" aria-label="Загрузка процессора, проценты" role="img"></canvas>
+                <span class="empty"></span>
+              </div>
+            </article>
+            <article>
+              <h3><span class="tile"><i data-icon="ram"></i></span>Оперативная память</h3>
+              <strong id="ram"></strong>
+              <div class="plot">
+                <canvas id="ram-chart" aria-label="Использование памяти" role="img"></canvas>
+                <span class="empty"></span>
+              </div>
+            </article>
+          </div>
+          <div class="foot"><i data-icon="clock"></i>Обновление каждые 5 с<span id="zone"></span></div>
+        </section>
+      </div>
+    </div>
+  </main>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>
