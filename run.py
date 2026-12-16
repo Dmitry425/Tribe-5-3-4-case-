@@ -10,7 +10,8 @@ from urllib.error import HTTPError
 from urllib.request import urlopen
 
 import uvicorn
-from fastapi import FastAPI, HTTPException as ApiError, Request, Response
+from fastapi import FastAPI, Request, Response
+from fastapi import HTTPException as ApiError
 from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 
@@ -19,11 +20,12 @@ MONITOR = ROOT / "case_4" / "frontend"
 DIAGRAM = ROOT / "case_3" / "case-3-diagram"
 API = os.environ.get("MONITOR_API", "http://127.0.0.1:8000").rstrip("/")
 READ_PATH = re.compile(
-    r"/(?:healthz|readyz|api/v1/(?:integrations/netdoc/topology"
-    r"|objects(?:/[a-z0-9][a-z0-9._-]{0,95}/(?:latest|history))?))"
+    r"/(?:healthz|readyz|api/v1/(?:"
+    r"integrations/netdoc/topology"
+    r"|objects(?:/[a-z0-9][a-z0-9._-]{0,95}/(?:latest|history))?"
+    r"))"
 )
 
-# Кейс 3 использует абсолютные импорты netdoc при самостоятельном запуске.
 sys.path.insert(0, str(ROOT / "case_3"))
 from case_3.api import app as netdoc  # noqa: E402
 
@@ -31,31 +33,42 @@ mimetypes.add_type("text/javascript", ".mjs")
 app = FastAPI(openapi_url=None)
 
 
+def _monitor_url(request: Request) -> str:
+    path = request.scope["path"]
+    if READ_PATH.fullmatch(path) is None:
+        raise ApiError(404, "Маршрут недоступен")
+
+    url = API + path
+    query = request.url.query
+    if not query:
+        return url
+
+    return f"{url}?{query}"
+
+
 @app.get("/healthz")
 @app.get("/readyz")
 @app.get("/api/v1/{path:path}")
 def monitor_read(request: Request) -> Response:
     """Передаём только публичные запросы чтения, без cookies и токенов."""
-    path = request.scope["path"]
-    if not READ_PATH.fullmatch(path):
-        raise ApiError(404, "Маршрут недоступен")
-    url = API + path
-    if request.url.query:
-        url += "?" + request.url.query
+    url = _monitor_url(request)
 
     try:
         with urlopen(url, timeout=7) as upstream:
             body = upstream.read()
-            status = upstream.status
+            status_code = upstream.status
     except HTTPError as error:
         body = error.read()
-        status = error.code
+        status_code = error.code
     except (OSError, HTTPException):
-        return JSONResponse({"message": "Сервер мониторинга недоступен"}, 502)
+        return JSONResponse(
+            content={"message": "Сервер мониторинга недоступен"},
+            status_code=502,
+        )
 
     return Response(
         content=body,
-        status_code=status,
+        status_code=status_code,
         media_type="application/json",
         headers={"Cache-Control": "no-store"},
     )
@@ -63,27 +76,27 @@ def monitor_read(request: Request) -> Response:
 
 @app.get("/topology")
 def topology_redirect() -> RedirectResponse:
-    return RedirectResponse("/topology/")
+    return RedirectResponse(url="/topology/")
 
 
 @app.get("/topology/")
 @app.get("/topology/index.html")
 def topology() -> HTMLResponse:
-    # Дополняем навигацию только в общем приложении. Исходники №3 автономны.
-    html = (DIAGRAM / "index.html").read_text(encoding="utf-8")
-    script = '<script type="module" src="/topology-link.mjs"></script>'
-    return HTMLResponse(html.replace("</head>", script + "</head>", 1))
+    index_path = DIAGRAM / "index.html"
+    page = index_path.read_text(encoding="utf-8")
+
+    link_script = '<script type="module" src="/topology-link.mjs"></script>'
+    head_end = "</head>"
+    linked_page = page.replace(head_end, link_script + head_end, 1)
+    return HTMLResponse(content=linked_page)
 
 
-# Конкретные маршруты чтения №4 должны стоять выше общего префикса API №3.
 app.mount("/api", netdoc)
 app.mount("/topology", StaticFiles(directory=DIAGRAM))
 app.mount("/", StaticFiles(directory=MONITOR, html=True))
 
 
 if __name__ == "__main__":
-    uvicorn.run(
-        app,
-        host=os.environ.get("WEB_HOST", "127.0.0.1"),
-        port=int(os.environ.get("WEB_PORT", "5500")),
-    )
+    host = os.environ.get("WEB_HOST", "127.0.0.1")
+    port = int(os.environ.get("WEB_PORT", "5500"))
+    uvicorn.run(app, host=host, port=port)
