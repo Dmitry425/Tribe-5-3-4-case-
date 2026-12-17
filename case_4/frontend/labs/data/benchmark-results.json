@@ -1,0 +1,53 @@
+[
+  {
+    "objects": 100.0,
+    "requests": 8.0,
+    "sent_samples": 400.0,
+    "saved_samples": 400.0,
+    "saved_events": 400.0,
+    "expected_samples": 400.0,
+    "metrics_per_second": 99.62065202782951,
+    "p95_ms": 63.12219996470958,
+    "p99_ms": 63.12219996470958,
+    "errors": 0.0,
+    "overrun_cycles": 0.0,
+    "cycles": 4.0,
+    "batch_size": 50.0,
+    "parallel": 8.0,
+    "interval": 1.0
+  },
+  {
+    "objects": 1000.0,
+    "requests": 80.0,
+    "sent_samples": 4000.0,
+    "saved_samples": 4000.0,
+    "saved_events": 4000.0,
+    "expected_samples": 4000.0,
+    "metrics_per_second": 996.647228885516,
+    "p95_ms": 339.23899999354035,
+    "p99_ms": 511.8488000007346,
+    "errors": 0.0,
+    "overrun_cycles": 0.0,
+    "cycles": 4.0,
+    "batch_size": 50.0,
+    "parallel": 8.0,
+    "interval": 1.0
+  },
+  {
+    "objects": 3000.0,
+    "requests": 240.0,
+    "sent_samples": 12000.0,
+    "saved_samples": 12000.0,
+    "saved_events": 12000.0,
+    "expected_samples": 12000.0,
+    "metrics_per_second": 2850.2973928750316,
+    "p95_ms": 302.7094000717625,
+    "p99_ms": 490.76369998510927,
+    "errors": 0.0,
+    "overrun_cycles": 4.0,
+    "cycles": 4.0,
+    "batch_size": 50.0,
+    "parallel": 8.0,
+    "interval": 1.0
+  }
+]

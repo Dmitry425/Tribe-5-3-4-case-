@@ -1,0 +1,97 @@
+{
+  "version": 1,
+  "revision": "7d239fdfe5f55d61fede6a73a2c3f166e1994e9c",
+  "agent": {
+    "frames": [
+      {
+        "created": 1,
+        "waiting": 1,
+        "confirmed": 0,
+        "attempts": 1,
+        "dropped": 0
+      },
+      {
+        "created": 2,
+        "waiting": 2,
+        "confirmed": 0,
+        "attempts": 1,
+        "dropped": 0
+      },
+      {
+        "created": 2,
+        "waiting": 2,
+        "confirmed": 0,
+        "attempts": 1,
+        "dropped": 0
+      },
+      {
+        "created": 2,
+        "waiting": 1,
+        "confirmed": 1,
+        "attempts": 2,
+        "dropped": 0
+      },
+      {
+        "created": 2,
+        "waiting": 0,
+        "confirmed": 2,
+        "attempts": 3,
+        "dropped": 0
+      }
+    ],
+    "receipts": [
+      "duplicate",
+      "accepted"
+    ],
+    "overflow": 1,
+    "fifo": true,
+    "uuid": true
+  },
+  "worker": {
+    "frames": [
+      {
+        "created": 1,
+        "waiting": 1,
+        "confirmed": 0,
+        "failed": 0,
+        "cursor": 1,
+        "attempts": 1
+      },
+      {
+        "created": 2,
+        "waiting": 2,
+        "confirmed": 0,
+        "failed": 0,
+        "cursor": 2,
+        "attempts": 1
+      },
+      {
+        "created": 2,
+        "waiting": 2,
+        "confirmed": 0,
+        "failed": 0,
+        "cursor": 2,
+        "attempts": 1
+      },
+      {
+        "created": 2,
+        "waiting": 1,
+        "confirmed": 1,
+        "failed": 0,
+        "cursor": 2,
+        "attempts": 2
+      },
+      {
+        "created": 2,
+        "waiting": 0,
+        "confirmed": 2,
+        "failed": 0,
+        "cursor": 2,
+        "attempts": 3
+      }
+    ],
+    "ordered": true,
+    "rateLimitSeconds": 17,
+    "forbidden": "failed"
+  }
+}

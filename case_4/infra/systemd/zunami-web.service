@@ -1,0 +1,18 @@
+[Unit]
+Description=ZUNAMI Unified Web Interface
+Wants=network-online.target docker.service
+After=network-online.target docker.service
+
+[Service]
+Type=simple
+User=devops
+WorkingDirectory=/home/devops/ZUNAMI
+Environment=MONITOR_API=http://10.77.0.10:8000
+Environment=WEB_HOST=127.0.0.1
+Environment=WEB_PORT=5500
+ExecStart=/home/devops/ZUNAMI/.venv/bin/python run.py
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

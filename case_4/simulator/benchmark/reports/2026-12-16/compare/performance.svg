@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="538" viewBox="0 0 1180 538" font-family="Arial,sans-serif" fill="#192d43">
+<rect width="100%" height="100%" fill="#f3f6fa"/>
+<text x="24" y="34" font-size="22" font-weight="bold">ZUNAMI  /  Синтетическая нагрузка · HTTP → PostgreSQL</text>
+<text x="24" y="60" font-size="14">№ строки CSV · объекты · профиль · интервал  /  ! — ошибки или расхождение данных, * — превышен период. Шкалы независимы.</text>
+<rect x="20" y="78" width="560" height="138" rx="8" fill="white"/>
+<text x="34" y="104" font-size="17" font-weight="bold">Сохранённые точки / с</text>
+<text x="34" y="132" font-size="14">1 · 100 · critical · 1 с</text><rect x="238" y="119" width="7.97" height="15" rx="3" fill="#057965"/><text x="478" y="132" font-size="14">99.621</text>
+<text x="34" y="162" font-size="14">2 · 1000 · critical · 1 с</text><rect x="238" y="149" width="79.72" height="15" rx="3" fill="#057965"/><text x="478" y="162" font-size="14">996.65</text>
+<text x="34" y="192" font-size="14">* 3 · 3000 · critical · 1 с</text><rect x="238" y="179" width="228.00" height="15" rx="3" fill="#057965"/><text x="478" y="192" font-size="14">2850.3</text>
+<rect x="600" y="78" width="560" height="138" rx="8" fill="white"/>
+<text x="614" y="104" font-size="17" font-weight="bold">POST / с</text>
+<text x="614" y="132" font-size="14">1 · 100 · critical · 1 с</text><rect x="818" y="119" width="7.97" height="15" rx="3" fill="#126296"/><text x="1058" y="132" font-size="14">1.9924</text>
+<text x="614" y="162" font-size="14">2 · 1000 · critical · 1 с</text><rect x="818" y="149" width="79.72" height="15" rx="3" fill="#126296"/><text x="1058" y="162" font-size="14">19.933</text>
+<text x="614" y="192" font-size="14">* 3 · 3000 · critical · 1 с</text><rect x="818" y="179" width="228.00" height="15" rx="3" fill="#126296"/><text x="1058" y="192" font-size="14">57.006</text>
+<rect x="20" y="228" width="560" height="138" rx="8" fill="white"/>
+<text x="34" y="254" font-size="17" font-weight="bold">p50, мс</text>
+<text x="34" y="282" font-size="14">1 · 100 · critical · 1 с</text><rect x="238" y="269" width="90.86" height="15" rx="3" fill="#126296"/><text x="478" y="282" font-size="14">44.322</text>
+<text x="34" y="312" font-size="14">2 · 1000 · critical · 1 с</text><rect x="238" y="299" width="228.00" height="15" rx="3" fill="#126296"/><text x="478" y="312" font-size="14">111.22</text>
+<text x="34" y="342" font-size="14">* 3 · 3000 · critical · 1 с</text><rect x="238" y="329" width="206.97" height="15" rx="3" fill="#126296"/><text x="478" y="342" font-size="14">100.96</text>
+<rect x="600" y="228" width="560" height="138" rx="8" fill="white"/>
+<text x="614" y="254" font-size="17" font-weight="bold">p95, мс</text>
+<text x="614" y="282" font-size="14">1 · 100 · critical · 1 с</text><rect x="818" y="269" width="42.42" height="15" rx="3" fill="#7646a3"/><text x="1058" y="282" font-size="14">63.122</text>
+<text x="614" y="312" font-size="14">2 · 1000 · critical · 1 с</text><rect x="818" y="299" width="228.00" height="15" rx="3" fill="#7646a3"/><text x="1058" y="312" font-size="14">339.24</text>
+<text x="614" y="342" font-size="14">* 3 · 3000 · critical · 1 с</text><rect x="818" y="329" width="203.45" height="15" rx="3" fill="#7646a3"/><text x="1058" y="342" font-size="14">302.71</text>
+<rect x="20" y="378" width="560" height="138" rx="8" fill="white"/>
+<text x="34" y="404" font-size="17" font-weight="bold">p99, мс</text>
+<text x="34" y="432" font-size="14">1 · 100 · critical · 1 с</text><rect x="238" y="419" width="28.12" height="15" rx="3" fill="#7646a3"/><text x="478" y="432" font-size="14">63.122</text>
+<text x="34" y="462" font-size="14">2 · 1000 · critical · 1 с</text><rect x="238" y="449" width="228.00" height="15" rx="3" fill="#7646a3"/><text x="478" y="462" font-size="14">511.85</text>
+<text x="34" y="492" font-size="14">* 3 · 3000 · critical · 1 с</text><rect x="238" y="479" width="218.61" height="15" rx="3" fill="#7646a3"/><text x="478" y="492" font-size="14">490.76</text>
+<rect x="600" y="378" width="560" height="138" rx="8" fill="white"/>
+<text x="614" y="404" font-size="17" font-weight="bold">Ошибки, %</text>
+<text x="614" y="432" font-size="14">1 · 100 · critical · 1 с</text><rect x="818" y="419" width="0.00" height="15" rx="3" fill="#b13d30"/><text x="1058" y="432" font-size="14">0</text>
+<text x="614" y="462" font-size="14">2 · 1000 · critical · 1 с</text><rect x="818" y="449" width="0.00" height="15" rx="3" fill="#b13d30"/><text x="1058" y="462" font-size="14">0</text>
+<text x="614" y="492" font-size="14">* 3 · 3000 · critical · 1 с</text><rect x="818" y="479" width="0.00" height="15" rx="3" fill="#b13d30"/><text x="1058" y="492" font-size="14">0</text>
+</svg>

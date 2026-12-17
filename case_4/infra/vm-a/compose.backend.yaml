@@ -2,6 +2,8 @@ name: zunami-a
 
 services:
   postgres:
+    labels:
+      io.zunami.object-id: vm-a.postgres
     image: postgres:18
     environment:
       POSTGRES_DB: "${DB_NAME:?Required}"
@@ -17,6 +19,8 @@ services:
     restart: unless-stopped
 
   api:
+    labels:
+      io.zunami.object-id: vm-a.api
     build:
       context: ../..
       dockerfile: backend/Dockerfile

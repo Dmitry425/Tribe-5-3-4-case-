@@ -19,7 +19,14 @@ export function measurable(item) {
   return item.kind === "vm" || item.kind === "container";
 }
 
+export function kindLabel(item) {
+  if (item.kind === "container" && item.source_id === "sim") return "Симуляция";
+  return kinds[item.kind];
+}
+
 export function statusLabel(latest) {
+  if (latest?.status === "no_data" && latest.sample?.runtime_state === "running"
+      && latest.sample.cpu_pct == null && latest.sample.memory_used_bytes == null) return "Нет показателей";
   if (latest?.status === "no_data" && latest.sample) return "Нет свежих данных";
   return labels[latest?.status] ?? "Состояние неизвестно";
 }
@@ -190,7 +197,7 @@ export function objectLink(item, latest, onSelect) {
   button.onclick = () => onSelect(item.id, true);
   const title = document.createElement("span");
   const description = document.createElement("small");
-  description.textContent = kinds[item.kind] + " · " + item.id;
+  description.textContent = kindLabel(item) + " · " + item.id;
   title.append(item.name, description);
   button.append(icon(item.kind), title);
   if (measurable(item)) button.append(badge(latest));

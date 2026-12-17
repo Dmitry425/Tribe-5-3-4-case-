@@ -3,8 +3,10 @@ import { apiBase, topologyUrl } from "./config.mjs";
 import { icon } from "./icons.mjs";
 import { cpuText, formatBytes, updateCharts } from "./charts.mjs";
 import {
-  badge, buildTree, highlight, kinds, measurable, objectLink, renderTree, updateDots,
+  badge, buildTree, highlight, kindLabel, measurable, objectLink, renderTree, updateDots,
 } from "./inventory.mjs";
+
+import { createWorkspace } from "./workspace.mjs";
 
 const api = monitorApi(apiBase);
 const el = id => document.getElementById(id);
@@ -19,6 +21,17 @@ let refreshing = false;
 let cursor = 0;
 let online = false;
 let toastTimer;
+const checked = new Map();
+const workspace = createWorkspace({
+  api, latestById, checked, select,
+  catalog: () => inventory.treeById, selected: () => selectedId,
+  online: () => online,
+});
+
+function remember(id, latest) {
+  latestById.set(id, latest);
+  checked.set(id, Date.now());
+}
 
 el("topology").href = topologyUrl;
 const offset = new Date().toTimeString().slice(12, 17);
@@ -30,6 +43,7 @@ function setTheme(theme) {
     button.setAttribute("aria-pressed", String(button.dataset.theme === theme));
   }
   if (history) drawCharts();
+  workspace.theme();
 }
 
 function savedTheme() {
@@ -77,6 +91,7 @@ el("export").onclick = async () => {
 
 function renderLists() {
   updateDots(latestById);
+  workspace.update();
   const problems = [];
   let unknown = 0;
   for (const item of inventory.treeById.values()) {
@@ -107,7 +122,7 @@ function renderLinks(id, items) {
   list.dataset.version = version;
   list.replaceChildren();
   for (const item of items) {
-    list.append(objectLink(item, latestById.get(item.id), select));
+    list.append(objectLink(item, latestById.get(item.id), id === "issue-list" ? workspace.open : select));
   }
   if (!items.length && id === "child-list") list.textContent = "Дочерних объектов нет";
 }
@@ -116,7 +131,7 @@ function renderCard(item) {
   const measured = measurable(item);
   el("intro").hidden = true;
   el("object").hidden = false;
-  el("kind").textContent = kinds[item.kind];
+  el("kind").textContent = kindLabel(item);
   el("name").textContent = item.name;
   el("symbol").replaceChildren(icon(item.kind));
   el("id").textContent = item.id;
@@ -126,6 +141,7 @@ function renderCard(item) {
   el("children").hidden = measured;
   el("child-count").textContent = item.children.length;
   el("metrics").hidden = !measured;
+  el("diagnose").hidden = !measured;
   el("status").replaceChildren();
   el("notice").hidden = true;
   if (!measured) return;
@@ -139,7 +155,9 @@ function renderCard(item) {
   el("ram").textContent = formatBytes(sample?.memory_used_bytes);
   if (latest?.status === "no_data" && sample) {
     el("notice").hidden = false;
-    el("notice").textContent = "Данные устарели. Показан последний полученный замер.";
+    el("notice").textContent = sample.runtime_state === "running" && sample.cpu_pct == null && sample.memory_used_bytes == null
+      ? "Последняя точка не содержит показателей."
+      : "Данные устарели. Показан последний полученный замер.";
   }
 }
 
@@ -184,7 +202,7 @@ async function loadSelection(full = false) {
   ]);
   if (request.signal.aborted) return;
   activeRequest = null;
-  if (last.status === "fulfilled") latestById.set(item.id, last.value);
+  if (last.status === "fulfilled") remember(item.id, last.value);
   else latestById.delete(item.id);
   if (series.status === "fulfilled") history = series.value;
   else {
@@ -233,6 +251,7 @@ function syncCatalog(items) {
   for (const id of latestById.keys()) {
     if (!inventory.treeById.has(id)) latestById.delete(id);
   }
+  for (const id of checked.keys()) if (!inventory.treeById.has(id)) checked.delete(id);
   renderTree(inventory.roots, select);
   if (!items.length) {
     activeRequest?.abort();
@@ -264,7 +283,7 @@ async function refreshStatuses() {
       if (item.id === selectedId) return;
       try {
         const latest = await api.latest(item.id);
-        if (item.id !== selectedId) latestById.set(item.id, latest);
+        if (item.id !== selectedId) remember(item.id, latest);
       } catch {
         if (item.id !== selectedId) latestById.delete(item.id);
       }

@@ -1,5 +1,7 @@
 services:
   worker:
+    labels:
+      io.zunami.object-id: vm-a.worker
     build:
       context: ../..
       dockerfile: alerting/Dockerfile

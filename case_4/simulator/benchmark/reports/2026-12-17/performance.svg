@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="358" viewBox="0 0 1180 358" font-family="Arial,sans-serif" fill="#192d43">
+<rect width="100%" height="100%" fill="#f3f6fa"/>
+<text x="24" y="34" font-size="22" font-weight="bold">ZUNAMI  /  Синтетическая нагрузка · HTTP → PostgreSQL</text>
+<text x="24" y="60" font-size="14">№ строки CSV · объекты · профиль · интервал  /  ! — ошибки или расхождение данных, * — превышен период. Шкалы независимы.</text>
+<rect x="20" y="78" width="560" height="78" rx="8" fill="white"/>
+<text x="34" y="104" font-size="17" font-weight="bold">Сохранённые точки / с</text>
+<text x="34" y="132" font-size="14">1 · 100 · normal · 1 с</text><rect x="238" y="119" width="228.00" height="15" rx="3" fill="#057965"/><text x="478" y="132" font-size="14">99.385</text>
+<rect x="600" y="78" width="560" height="78" rx="8" fill="white"/>
+<text x="614" y="104" font-size="17" font-weight="bold">POST / с</text>
+<text x="614" y="132" font-size="14">1 · 100 · normal · 1 с</text><rect x="818" y="119" width="228.00" height="15" rx="3" fill="#126296"/><text x="1058" y="132" font-size="14">10.932</text>
+<rect x="20" y="168" width="560" height="78" rx="8" fill="white"/>
+<text x="34" y="194" font-size="17" font-weight="bold">p50, мс</text>
+<text x="34" y="222" font-size="14">1 · 100 · normal · 1 с</text><rect x="238" y="209" width="228.00" height="15" rx="3" fill="#126296"/><text x="478" y="222" font-size="14">30.138</text>
+<rect x="600" y="168" width="560" height="78" rx="8" fill="white"/>
+<text x="614" y="194" font-size="17" font-weight="bold">p95, мс</text>
+<text x="614" y="222" font-size="14">1 · 100 · normal · 1 с</text><rect x="818" y="209" width="228.00" height="15" rx="3" fill="#7646a3"/><text x="1058" y="222" font-size="14">53.123</text>
+<rect x="20" y="258" width="560" height="78" rx="8" fill="white"/>
+<text x="34" y="284" font-size="17" font-weight="bold">p99, мс</text>
+<text x="34" y="312" font-size="14">1 · 100 · normal · 1 с</text><rect x="238" y="299" width="228.00" height="15" rx="3" fill="#7646a3"/><text x="478" y="312" font-size="14">65.88</text>
+<rect x="600" y="258" width="560" height="78" rx="8" fill="white"/>
+<text x="614" y="284" font-size="17" font-weight="bold">Ошибки, %</text>
+<text x="614" y="312" font-size="14">1 · 100 · normal · 1 с</text><rect x="818" y="299" width="0.00" height="15" rx="3" fill="#b13d30"/><text x="1058" y="312" font-size="14">0</text>
+</svg>

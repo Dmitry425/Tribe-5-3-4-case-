@@ -30,7 +30,7 @@ class AgentDelivery:
         self.client = client
         self.config = config
         self.stop = stop
-        self.registered = set()  # Кеш уникальных ID зарегистрированных объектов.
+        self.registered = set() # Кеш уникальных ID зарегистрированных объектов.
 
     def register_objects(self, samples):
 
@@ -199,34 +199,50 @@ def collector_loop(config, queue, settings, stop):
 
 
 def sender_loop(queue, client, stop):
-    # Единственный отправитель FIFO. При сбое увеличивает паузу между попытками.
+    # Начальная задержка при временной ошибке — 2 секунды.
     delay = 2
+
+    # Интервал повторных попыток при постоянной ошибке.
+    blocked_delay = 60
 
     while not stop.is_set():
 
         result = send_once(queue, client)
 
         if result == "sent":
-            delay = 2  # Успех: сбрасываем backoff и берём следующий пакет.
+            # Пакет принят. Возвращаем начальную задержку.
+            delay = 2
 
         elif result == "empty":
+            # Очередь пуста. Не нагружаем процессор.
             delay = 2
-            stop.wait(1)  # Не крутим цикл без паузы при пустой очереди.
+            stop.wait(1)
 
         elif result == "retry":
+            # Временная ошибка сети или сервера.
             stop.wait(delay)
-            # Exponential backoff: 2, 4, 8, 16, 32, затем максимум 60 сек.
+
+            # Exponential backoff: увеличиваем задержку
+            # до максимального значения 60 секунд.
             delay = min(delay * 2, 60)
 
         elif result == "blocked":
-            # Не удаляем проблемный пакет и не повторяем слепо постоянную ошибку.
-            # Отправитель ждёт остановки агента; сборщик продолжает работу.
+            # Постоянная ошибка требует диагностики.
+            # Исходный пакет остаётся в SQLite.
+            # UUID, время и порядок доставки сохраняются.
+
             logger.error(
-                "Delivery blocked; fix the error and restart agent"
+                "Delivery blocked; retry in %s seconds; "
+                "queue size: %s",
+                blocked_delay,
+                queue.count()
             )
 
-            stop.wait()
-            return
+            # Вместо бесконечного ожидания повторяем
+            # попытку через установленный интервал.
+            stop.wait(blocked_delay)
+
+            delay = blocked_delay
 
 
 def main():

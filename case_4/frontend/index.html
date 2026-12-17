@@ -6,6 +6,7 @@
   <title>Мониторинг инфраструктуры · ZUNAMI</title>
   <link rel="icon" href="mark.svg">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="workspace.css">
   <script src="vendor/chart.umd.js" defer></script>
   <script type="module" src="app.mjs"></script>
 </head>
@@ -13,7 +14,9 @@
   <header class="panel">
     <a class="brand" href="./" aria-label="ZUNAMI">ZUNAMI</a>
     <nav>
-      <a href="./" aria-current="page">Мониторинг</a>
+      <a href="#monitor" aria-current="page">Мониторинг</a>
+      <a href="#impact">Карта влияния</a>
+      <a href="#labs">Zunami Labs</a>
       <a id="topology" target="_blank" rel="noopener" aria-label="Перейти к сетевой топологии" title="Перейти к сетевой топологии">Сетевая топология <i data-icon="external"></i></a>
     </nav>
     <div class="connection">
@@ -42,7 +45,9 @@
       <div id="issue-list"></div>
     </section>
     <div id="error" role="alert" hidden></div>
-    <div class="layout">
+    <section id="impact" hidden></section>
+    <section id="labs" hidden></section>
+    <div class="layout" id="monitor">
       <aside class="panel">
         <div class="line">
           <h2><span class="number">01</span>Инфраструктура</h2>
@@ -59,7 +64,7 @@
         <section class="panel" id="object" hidden>
           <div class="line">
             <h2><span class="number">02</span><span id="kind"></span></h2>
-            <span id="status"></span>
+            <div class="row"><span id="status"></span><button class="btn" id="diagnose">Диагностика</button></div>
           </div>
           <div class="identity"><span class="tile" id="symbol"></span><h3 id="name"></h3></div>
           <dl>
@@ -108,6 +113,16 @@
       </div>
     </div>
   </main>
+  <dialog id="incident" aria-labelledby="incident-title">
+    <div class="line"><h2 id="incident-title">Диагностика</h2><button class="btn" id="dismiss" autofocus>Закрыть ×</button></div>
+    <div id="findings"></div>
+    <div id="history-slot"></div>
+    <div class="row">
+      <button class="btn primary" id="locate">Показать на карте</button>
+      <button class="btn" id="save-note">Скачать TXT</button>
+      <a class="btn" id="docs" target="_blank" rel="noopener">Архитектурная документация ↗</a>
+    </div>
+  </dialog>
   <div id="toast" role="status" hidden></div>
 </body>
 </html>
